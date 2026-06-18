@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: Severity Fixture API
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      responses:
+        '200':
+          description: list pets
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - status
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  status:
+                    type: string
+                    enum:
+                      - available
+                      - pending
+                      - sold
+    delete:
+      responses:
+        '204':
+          description: delete all pets
+  /legacy:
+    get:
+      responses:
+        '200':
+          description: legacy payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  legacyId:
+                    type: string

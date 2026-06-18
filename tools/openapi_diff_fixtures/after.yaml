@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: Severity Fixture API
+  version: 1.1.0
+paths:
+  /pets:
+    get:
+      responses:
+        '200':
+          description: list pets
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - status
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  nickname:
+                    type: string
+                  status:
+                    type: string
+                    enum:
+                      - available
+                      - sold
+  /adoptions:
+    post:
+      responses:
+        '201':
+          description: adoption created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  adoptionId:
+                    type: string
